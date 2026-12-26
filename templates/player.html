@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>GridMap</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="editor player-page" data-player-id="{{ player_id }}" data-bits="{{ bits }}">
+<header class="topbar">
+  <span id="p-name" class="map-title-static">…</span>
+  <span id="p-map" class="muted"></span>
+  <span class="spacer"></span>
+  <span id="p-status" class="save-state"></span>
+</header>
+<div class="workspace">
+  <aside class="tools player-tools">
+    <div class="tool-group">
+      <p class="hint" id="p-help">Drag your token or click a room to move. Arrow keys step one cell. Double-click a cell to ping it for everyone.</p>
+      <div id="p-hp" class="row tight hp-row"></div>
+      <div id="p-actions" class="col"></div>
+    </div>
+    <details class="tool-group" open>
+      <summary>Dice</summary>
+      <div class="dice">
+        <div class="row tight"><input id="dice-expr" class="grow" placeholder="e.g. 1d20 + 5, 4d6kh3" autocomplete="off"><button id="dice-roll" class="small primary">Roll</button></div>
+        <div class="quick" id="dice-quick"></div>
+        <div class="roll-log" id="roll-log"></div>
+      </div>
+    </details>
+    <div class="tool-group always">
+      <label class="check"><input type="checkbox" id="legend-toggle" checked> Show legend</label>
+      <p class="hint">Scroll to zoom. Right-drag or space+drag to pan. <kbd>F</kbd> fits the map.</p>
+    </div>
+  </aside>
+  <main class="canvas-wrap" id="canvas-wrap">
+    <canvas id="map"></canvas>
+    <div class="legend" id="legend"></div>
+    <canvas id="minimap" class="minimap"></canvas>
+    <div id="overlay" class="overlay"><div class="panel"><p id="overlay-text">Checking your browser…</p></div></div>
+  </main>
+</div>
+<script src="/static/pow.js"></script>
+<script src="/static/gridcore.js"></script>
+<script src="/static/player.js"></script>
+</body>
+</html>
